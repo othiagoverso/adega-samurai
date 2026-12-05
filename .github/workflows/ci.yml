@@ -28,11 +28,30 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt
-          python -m pip install pytest pytest-cov
+          python -m pip check
+
+      - name: Configurar chave de teste
+        run: |
+          echo "SECRET_KEY=$(python -c 'import secrets; print(secrets.token_hex(32))')" >> "$GITHUB_ENV"
 
       - name: Verificar compilacao do codigo
-        run: python -m compileall app.py tests
+        run: |
+          python -m compileall app.py models.py services.py tests
 
       - name: Executar testes automatizados
         run: |
-          python -m pytest --cov=app --cov-report=term-missing -v
+          python -m pytest \
+            --cov=app \
+            --cov=models \
+            --cov=services \
+            --cov-report=term-missing \
+            --cov-report=html \
+            -v
+
+      - name: Armazenar relatorio de cobertura
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorio-cobertura
+          path: htmlcov/
+          retention-days: 30

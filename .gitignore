@@ -31,3 +31,19 @@ instance/
 # Editores
 .vscode/
 .idea/
+
+.venv/
+.venv-*/
+__pycache__/
+*.pyc
+instance/
+*.db
+*.sqlite
+*.sqlite3
+.env
+.env.*
+!.env.example
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
