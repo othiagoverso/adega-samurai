@@ -3,3 +3,31 @@ __pycache__/
 instance/
 .env
 .pytest_cache/
+# Ambientes virtuais
+.venv/
+.venv-*/
+venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# Testes e cobertura
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Banco de dados local
+instance/
+*.sqlite3
+*.db
+
+# Segurança
+.env
+.env.*
+!.env.example
+
+# Editores
+.vscode/
+.idea/
